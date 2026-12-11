@@ -1,0 +1,55 @@
+{
+  "capturedAt": "2026-12-11T16:27:28.868Z",
+  "audioEngine": "local-onnx-pocket-tts (RUNTIME-VERIFIED)",
+  "browserFaults": 0,
+  "interactiveFramesCaptured": 19,
+  "desktopOverflow": false,
+  "mobileOverflow": false,
+  "files": {
+    "desktopApproved": {
+      "path": "artifacts/desktop-approved.png",
+      "sha256": "453e3a670a781a55a700c9d61227dbd01492491d67575688022b4c84d952f4b8"
+    },
+    "desktopBlockedStale": {
+      "path": "artifacts/desktop-blocked-stale.png",
+      "sha256": "fba754357fb5cf967df618b2582c993f40e9d815c461303c29ebcb28885a8f57"
+    },
+    "desktopTamperDetected": {
+      "path": "artifacts/desktop-tamper-detected.png",
+      "sha256": "39a42789c049be071e2ba5321aa08c065d7f989f57e65072fa9dcd70e992f6fa"
+    },
+    "mobileApproved": {
+      "path": "artifacts/mobile-approved.png",
+      "sha256": "3c197be70d1a077311db4cb49f13a914f89516b90b394cc495500544d5090431"
+    },
+    "demoMp4": {
+      "path": "artifacts/receiptguard-base-stocks-demo.mp4",
+      "sizeBytes": 1678183,
+      "sha256": "ede719397ec112bb3999805cf0521efbf809393145b2f4d7de424fac6c67e01d"
+    },
+    "contactSheet": {
+      "path": "artifacts/demo-contact-sheet.png",
+      "sha256": "de88813e327d071549d626c6ccfa9b8a6d73f3998a01b4d8a134b3bd5ac3286d"
+    }
+  },
+  "mediaInfo": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "18.200000",
+      "size": "1678183"
+    }
+  }
+}

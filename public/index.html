@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReceiptGuard Stock Agent — Base Tokenized Equities Pre-Trade Verification Desk</title>
+    <meta
+      name="description"
+      content="Deterministic, paper-only pre-trade risk & oracle staleness gate for tokenized equities on Base with tamper-evident SHA-256 receipts."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">RG</div>
+          <div>
+            <div class="brand-title">ReceiptGuard Stock Agent</div>
+            <div class="brand-sub">Pre-Trade Verification Desk · Base Tokenized Equities</div>
+          </div>
+        </div>
+        <div class="topbar-badges">
+          <span class="pill pill-base">Base · Agentic Stock Finance</span>
+          <span class="pill pill-paper" id="paper-mode-badge">PAPER MODE ONLY · NO LIVE SIGNING</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="disclaimer-bar" aria-label="Paper simulation disclosure">
+        <span class="disclaimer-dot" aria-hidden="true"></span>
+        <p>
+          <strong>Paper-Only Simulation:</strong> Zero wallet connected, zero real funds, zero live order signing.
+          Every proposed Base tokenized-stock rebalance is checked against deterministic risk &amp; oracle-freshness gates
+          and pinned to a tamper-evident SHA-256 receipt.
+        </p>
+      </section>
+
+      <section class="kpi-grid" aria-label="Portfolio and gate summary">
+        <article class="kpi-card">
+          <div class="kpi-label">Paper Portfolio Equity</div>
+          <div class="kpi-value" id="kpi-equity">$100,100.00</div>
+          <div class="kpi-meta" id="kpi-cash">USDC Cash: $16,500.00 (16.5%)</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Drawdown vs HWM</div>
+          <div class="kpi-value" id="kpi-drawdown">-1.86%</div>
+          <div class="kpi-meta" id="kpi-hwm">Stop limit: -10.0% · HWM $102,000</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Oracle Snapshot Age</div>
+          <div class="kpi-value" id="kpi-oracle-age">8s</div>
+          <div class="kpi-meta" id="kpi-oracle-limit">Freshness gate: &lt;= 60s</div>
+        </article>
+        <article class="kpi-card kpi-verdict-card" id="kpi-verdict-card">
+          <div class="kpi-label">Plan &amp; Receipt Verdict</div>
+          <div class="kpi-verdict-row">
+            <span class="verdict-pill" id="kpi-verdict" data-verdict="APPROVED_PAPER_PLAN">APPROVED_PAPER_PLAN</span>
+          </div>
+          <div class="kpi-meta" id="kpi-verdict-sub">5/5 deterministic gates passed · Receipt verified</div>
+        </article>
+      </section>
+
+      <section class="card demo-toolbar" aria-label="Adversarial and fail-closed proof controls">
+        <div class="section-head">
+          <div>
+            <h2>Fail-Closed Gate &amp; Tamper Proof Drills</h2>
+            <p class="muted">One-click scenarios that prove stale quotes, risk breaches, live signing attempts, and altered receipts are hard-blocked.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-reset">Reset Clean</button>
+        </div>
+        <div class="drill-grid">
+          <button type="button" class="btn btn-emerald" id="btn-drill-clean">1. Clean Paper Rebalance</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-drill-stale">2. Inject Stale Oracle (+185s)</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-drill-risk">3. Exceed Max Risk (62% tNVDA)</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-drill-drawdown">4. Trigger Drawdown Stop (-14.5%)</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-drill-slippage">5. Breach Slippage Cap</button>
+          <button type="button" class="btn btn-amber-outline" id="btn-drill-tamper">6. Tamper Receipt JSON</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-drill-live">7. Attempt Live Signing</button>
+        </div>
+      </section>
+
+      <div class="desk-grid">
+        <div class="desk-col">
+          <section class="card" aria-label="Agent strategy and target weights">
+            <div class="section-head">
+              <div>
+                <h2>Agentic Allocation Desk</h2>
+                <p class="muted">Select a preset or tune target weights for Base tokenized equities.</p>
+              </div>
+              <div class="preset-group" role="group" aria-label="Strategy presets">
+                <button type="button" class="chip chip-active" data-preset="balanced_core">Balanced Core</button>
+                <button type="button" class="chip" data-preset="ai_momentum">AI Tilt</button>
+                <button type="button" class="chip" data-preset="defensive_shield">Defensive</button>
+              </div>
+            </div>
+
+            <div class="sliders-list" id="sliders-list"></div>
+
+            <div class="allocation-footer">
+              <div class="alloc-summary">
+                <span>Invested Target: <strong id="alloc-invested">90.0%</strong></span>
+                <span>USDC Reserve: <strong id="alloc-cash">10.0%</strong></span>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-evaluate">Evaluate &amp; Issue Receipt</button>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Base tokenized equity pools and proposed orders">
+            <div class="section-head">
+              <div>
+                <h2>Base Tokenized Pools &amp; Proposed Paper Orders</h2>
+                <p class="muted">Deterministic delta orders sized against Base pool liquidity depth.</p>
+              </div>
+              <span class="mono-badge" id="orders-count-badge">0 orders</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Price</th>
+                    <th>Cur / Tgt</th>
+                    <th>Order</th>
+                    <th>Est. Slip</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Deterministic risk policy parameters">
+            <div class="section-head">
+              <div>
+                <h2>Risk &amp; Staleness Policy</h2>
+                <p class="muted">Changes re-pin <code>policyHash</code> inside every emitted receipt.</p>
+              </div>
+            </div>
+            <div class="policy-grid">
+              <label class="field">
+                <span>Max Single Position (%)</span>
+                <input type="number" id="pol-max-pos" min="5" max="100" step="1" value="35" />
+              </label>
+              <label class="field">
+                <span>Max Drawdown Stop (%)</span>
+                <input type="number" id="pol-max-dd" min="1" max="50" step="0.5" value="10" />
+              </label>
+              <label class="field">
+                <span>Max Oracle Age (sec)</span>
+                <input type="number" id="pol-max-age" min="5" max="600" step="5" value="60" />
+              </label>
+              <label class="field">
+                <span>Max Slippage Cap (bps)</span>
+                <input type="number" id="pol-max-slip" min="5" max="500" step="5" value="50" />
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <div class="desk-col">
+          <section class="card" aria-label="Deterministic pre-trade verification gates">
+            <div class="section-head">
+              <div>
+                <h2>Pre-Trade Verification Gates (5/5 Required)</h2>
+                <p class="muted">Fail-closed enforcement — any single red gate blocks the entire plan.</p>
+              </div>
+              <span class="mono-badge" id="gates-summary-badge">5/5 PASS</span>
+            </div>
+            <div class="gates-list" id="gates-list"></div>
+          </section>
+
+          <section class="card" aria-label="Tamper-evident SHA-256 receipt inspector">
+            <div class="section-head">
+              <div>
+                <h2>SHA-256 Canonical Receipt &amp; Verifier</h2>
+                <p class="muted">Independent verifier recomputes canonical hashes and re-checks all 5 gates.</p>
+              </div>
+              <span class="verifier-pill" id="verifier-pill" data-status="VERIFIED">VERIFIED</span>
+            </div>
+
+            <div class="verifier-banner" id="verifier-banner" data-status="VERIFIED">
+              <strong id="verifier-title">Cryptographic &amp; Logic Verification Passed</strong>
+              <p id="verifier-detail">All 5 component hashes, top-level SHA-256 receiptHash, and gate math match canonical inputs.</p>
+            </div>
+
+            <div class="pins-grid" id="pins-grid"></div>
+
+            <div class="receipt-actions">
+              <button type="button" class="btn btn-emerald" id="btn-apply-fill">Apply Verified Paper Fill</button>
+              <button type="button" class="btn btn-ghost" id="btn-copy-receipt">Copy JSON</button>
+              <button type="button" class="btn btn-ghost" id="btn-download-receipt">Download JSON</button>
+            </div>
+
+            <div class="fill-status" id="fill-status" role="status" aria-live="polite"></div>
+
+            <details class="receipt-details" open>
+              <summary>Canonical Receipt Payload (JSON)</summary>
+              <pre class="json-viewer" id="receipt-json"></pre>
+            </details>
+          </section>
+
+          <section class="card" aria-label="Recent paper evaluation log">
+            <div class="section-head">
+              <div>
+                <h2>Paper Verification Ledger</h2>
+                <p class="muted">Local session audit trail of approved, blocked, and tampered checks.</p>
+              </div>
+            </div>
+            <ul class="ledger-list" id="ledger-list"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>ReceiptGuard Stock Agent · Built for Base Stocks Maxxing (Agentic Stock Finance)</span>
+        <span>MIT License · $0 Local / Static Web Crypto · Paper Simulation Only</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>

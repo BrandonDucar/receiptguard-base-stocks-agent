@@ -1,0 +1,24 @@
+{
+  "name": "receiptguard-base-stocks-agent",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "ReceiptGuard Stock Agent for Base Tokenized Equities — deterministic, paper-only pre-trade risk & staleness gate with tamper-evident SHA-256 trade-plan receipts.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "base",
+    "tokenized-stocks",
+    "agentic-finance",
+    "risk-engine",
+    "sha256-receipts",
+    "paper-trading"
+  ]
+}
